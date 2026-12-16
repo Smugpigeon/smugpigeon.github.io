@@ -123,27 +123,42 @@
         <p>同一串音符，两个人可能用完全不同的指法。在寻极，我和团队把多个机位的画面和 MIDI 音符放在同一条时间轴上，方便老师回看手指换位的瞬间。</p>
       </article>
       <article>
-        <div class="visual math">
-          <div class="math-head"><span>互动小实验</span><span class="equation">y = (x <span id="shift">+ 2</span>)²</span></div>
-          <svg class="chart" viewBox="0 0 500 210" role="img" aria-labelledby="chart-title">
-            <title id="chart-title">原曲线 y = x²</title>
-            <path d="M0 181H500 M250 0V210" stroke="#181810" opacity=".36"/>
-            <g class="axis"><text x="240" y="199">0</text><text x="344" y="199">2</text><text x="156" y="199">−2</text></g>
-            <path class="shift-path" d="M250 181h-94"/>
-            <path class="old-line" d="M100 -17Q250 379 400 -17"/>
-            <circle cx="250" cy="181" r="5.5" fill="currentColor"/>
-            <g class="new-curve"><path d="M100 -17Q250 379 400 -17"/><circle cx="250" cy="181" r="6.5"/></g>
+        <a class="visual stellar" href="https://chuangzhixinghui.com/" target="_blank" rel="noopener noreferrer" aria-label="访问创智星辉教师工作台">
+          <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <radialGradient id="sky" cx=".58" cy=".18" r=".94"><stop stop-color="#47329a"/><stop offset=".45" stop-color="#13296a"/><stop offset="1" stop-color="#011527"/></radialGradient>
+              <radialGradient id="horizon" cx=".51" cy=".36" r=".6"><stop stop-color="#146791"/><stop offset=".63" stop-color="#0e3765"/><stop offset=".87" stop-color="#2165a0"/><stop offset=".98" stop-color="#77e4fc"/><stop offset="1" stop-color="#ceefff"/></radialGradient>
+              <pattern id="sky-dots" width="226" height="170" patternUnits="userSpaceOnUse" patternTransform="rotate(7)">
+                <g fill="#edfbff"><circle cx="36" cy="46" r="1.1"/><circle cx="70" cy="34" r=".9"/><circle cx="170" cy="159" r=".7"/><circle cx="94" cy="105" r="1.5"/><circle cx="145" cy="58" r=".7"/><circle cx="12" cy="145" r=".6"/><circle cx="28" cy="9" r=".6"/><circle cx="112" cy="23" r="1"/><circle cx="209" cy="69" r=".9"/><circle cx="159" cy="138" r="1.2"/><circle cx="45" cy="120" r=".7"/><circle cx="182" cy="7" r=".6"/></g>
+              </pattern>
+              <linearGradient id="comet"><stop stop-color="#91b5ff" stop-opacity="0"/><stop offset=".8" stop-color="#9edefe"/><stop offset="1" stop-color="white"/></linearGradient>
+            </defs>
+            <path fill="url(#sky)" d="M0 0H640V400H0Z"/>
+            <path fill="url(#sky-dots)" opacity=".75" d="M0 0H640V400H0Z"/>
+            <g transform="rotate(-19 320 200)" fill="none" stroke="#a6d0ff">
+              <ellipse cx="320" cy="200" rx="330" ry="111" opacity=".28"/>
+              <ellipse cx="320" cy="200" rx="242" ry="73" opacity=".65"/>
+              <ellipse cx="320" cy="200" rx="426" ry="155" stroke-dasharray="3 7" opacity=".32"/>
+              <circle cx="86" cy="181" r="4.6" fill="#ffd151" stroke="none"/>
+              <circle cx="611" cy="252" r="4" fill="#f5fbff" stroke="none"/>
+            </g>
+            <g class="streaks" fill="url(#comet)" transform="rotate(-31 320 200)">
+              <path d="M-44 89L165 86Q175 89 165 92Z"/><path d="M520 280L693 277Q700 280 693 283Z"/>
+            </g>
+            <g color="#aaf9ff" class="twinkle"><use href="#star" x="110" y="85" width="26" height="26"/><use href="#star" x="487" y="274" width="22" height="22"/></g>
+            <g color="#ffe98f"><use href="#star" x="442" y="50" width="45" height="45"/><use href="#star" x="174" y="275" width="33" height="33"/></g>
+            <path d="M-40 357Q276 280 687 359V415H-40Z" fill="#7ae0ff" opacity=".16"/>
+            <path d="M-40 370Q300 279 687 362V415H-40Z" fill="url(#horizon)"/>
+            <path d="M-40 370Q300 279 687 362V415H-40Z" fill="url(#sky-dots)" opacity=".84"/>
+            <path d="M-30 385Q165 313 320 353T705 335V415H-30Z" fill="#0b2451"/>
+            <path d="M-40 391Q98 337 280 374T676 357V415H-40Z" fill="#051732"/>
           </svg>
-          <div class="quiz" hidden>
-            <span id="q" role="status">从 y = x² 开始，曲线会往哪边移？</span>
-            <div class="answers"><button data-dir="-1">向左</button><button data-dir="1">向右</button></div>
-            <button class="repeat" hidden>再试一次</button>
-          </div>
-          <noscript>新顶点在 (−2, 0)。</noscript>
-        </div>
+          <img src="/assets/stellar.png" width="512" height="512" alt="" loading="lazy">
+          <span class="caption">教师工作台</span>
+        </a>
         <div class="project-label">联合创始人兼首席技术官 · 学习工具</div>
         <h3><a href="https://chuangzhixinghui.com/" target="_blank" rel="noopener noreferrer">创智星辉<svg class="icon" aria-hidden="true"><use href="#north"/></svg></a></h3>
-        <p>我和钢琴协会的朋友一起创办了创智星辉，负责开发函数绘图和交互几何工具。上面是我为这个主页做的小实验。我让曲线先停一下，留一点时间给你猜。</p>
+        <p>我和复旦钢琴协会的朋友一起创办了创智星辉。我牵头开发了第一版教学工作台，让老师在 Mac 和 Windows 上都能采集资料、准备课件和查看学情报告。</p>
       </article>
     </div>
   </section>
@@ -189,7 +204,7 @@
     <div class="life">
       <div class="bio">
         <h3>给听众留一点时间</h3>
-        <p>我在贵州长大。小学五年级，老师让我给同学上数学课。有一次讲九宫格，一位同学没有马上回答，我就以为她没听懂。这个误判我一直记得。</p>
+        <p>我在贵州长大。小学五年级时，老师让我站上讲台给同学讲课。有位同学沉默了一会儿，我就以为她没听懂。现在想想，那时我应该再等等。</p>
         <p>多年以后，我在上海的社区音乐会上做导赏。我可以先请听众留意一小段旋律。等它再次出现时，我喜欢把认出它的那一刻留给听众。</p>
         <p>担任复旦大学钢琴协会会长期间，我和伙伴们组织了零基础钢琴课。后来，我带着班里的一组同学，登上了上海施坦威音乐厅的舞台。</p>
         <a href="/Yufan-Tang.pdf" class="primary cv" target="_blank" rel="noopener">查看英文简历 <span>PDF</span><svg class="icon" aria-hidden="true"><use href="#north"/></svg></a>

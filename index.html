@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f7f5ee">
   <title>Yufan Tang · 汤雨凡</title>
-  <meta name="description" content="Yufan Tang studies computer science at Fudan University. Explore his work in piano practice, interactive mathematics, and molecular machine learning.">
+  <meta name="description" content="Yufan Tang studies computer science at Fudan University. Explore his work in piano practice, education, and molecular machine learning.">
   <link rel="canonical" href="https://smugpigeon.github.io/">
   <link rel="alternate" hreflang="en" href="https://smugpigeon.github.io/">
   <link rel="alternate" hreflang="zh-CN" href="https://smugpigeon.github.io/zh/">
@@ -123,27 +123,42 @@
         <p>Two pianists can play the same notes with different fingers. At Xunji, my team and I bring camera views and MIDI events onto one timeline so a teacher can replay the exact moment a hand changes position.</p>
       </article>
       <article>
-        <div class="visual math">
-          <div class="math-head"><span>Try it here</span><span class="equation">y = (x <span id="shift">+ 2</span>)²</span></div>
-          <svg class="chart" viewBox="0 0 500 210" role="img" aria-labelledby="chart-title">
-            <title id="chart-title">The original parabola y equals x squared</title>
-            <path d="M0 181H500 M250 0V210" stroke="#181810" opacity=".36"/>
-            <g class="axis"><text x="240" y="199">0</text><text x="344" y="199">2</text><text x="156" y="199">−2</text></g>
-            <path class="shift-path" d="M250 181h-94"/>
-            <path class="old-line" d="M100 -17Q250 379 400 -17"/>
-            <circle cx="250" cy="181" r="5.5" fill="currentColor"/>
-            <g class="new-curve"><path d="M100 -17Q250 379 400 -17"/><circle cx="250" cy="181" r="6.5"/></g>
+        <a class="visual stellar" href="https://chuangzhixinghui.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Chuangzhi Xinghui">
+          <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <radialGradient id="sky" cx=".58" cy=".18" r=".94"><stop stop-color="#47329a"/><stop offset=".45" stop-color="#13296a"/><stop offset="1" stop-color="#011527"/></radialGradient>
+              <radialGradient id="horizon" cx=".51" cy=".36" r=".6"><stop stop-color="#146791"/><stop offset=".63" stop-color="#0e3765"/><stop offset=".87" stop-color="#2165a0"/><stop offset=".98" stop-color="#77e4fc"/><stop offset="1" stop-color="#ceefff"/></radialGradient>
+              <pattern id="sky-dots" width="226" height="170" patternUnits="userSpaceOnUse" patternTransform="rotate(7)">
+                <g fill="#edfbff"><circle cx="36" cy="46" r="1.1"/><circle cx="70" cy="34" r=".9"/><circle cx="170" cy="159" r=".7"/><circle cx="94" cy="105" r="1.5"/><circle cx="145" cy="58" r=".7"/><circle cx="12" cy="145" r=".6"/><circle cx="28" cy="9" r=".6"/><circle cx="112" cy="23" r="1"/><circle cx="209" cy="69" r=".9"/><circle cx="159" cy="138" r="1.2"/><circle cx="45" cy="120" r=".7"/><circle cx="182" cy="7" r=".6"/></g>
+              </pattern>
+              <linearGradient id="comet"><stop stop-color="#91b5ff" stop-opacity="0"/><stop offset=".8" stop-color="#9edefe"/><stop offset="1" stop-color="white"/></linearGradient>
+            </defs>
+            <path fill="url(#sky)" d="M0 0H640V400H0Z"/>
+            <path fill="url(#sky-dots)" opacity=".75" d="M0 0H640V400H0Z"/>
+            <g transform="rotate(-19 320 200)" fill="none" stroke="#a6d0ff">
+              <ellipse cx="320" cy="200" rx="330" ry="111" opacity=".28"/>
+              <ellipse cx="320" cy="200" rx="242" ry="73" opacity=".65"/>
+              <ellipse cx="320" cy="200" rx="426" ry="155" stroke-dasharray="3 7" opacity=".32"/>
+              <circle cx="86" cy="181" r="4.6" fill="#ffd151" stroke="none"/>
+              <circle cx="611" cy="252" r="4" fill="#f5fbff" stroke="none"/>
+            </g>
+            <g class="streaks" fill="url(#comet)" transform="rotate(-31 320 200)">
+              <path d="M-44 89L165 86Q175 89 165 92Z"/><path d="M520 280L693 277Q700 280 693 283Z"/>
+            </g>
+            <g color="#aaf9ff" class="twinkle"><use href="#star" x="110" y="85" width="26" height="26"/><use href="#star" x="487" y="274" width="22" height="22"/></g>
+            <g color="#ffe98f"><use href="#star" x="442" y="50" width="45" height="45"/><use href="#star" x="174" y="275" width="33" height="33"/></g>
+            <path d="M-40 357Q276 280 687 359V415H-40Z" fill="#7ae0ff" opacity=".16"/>
+            <path d="M-40 370Q300 279 687 362V415H-40Z" fill="url(#horizon)"/>
+            <path d="M-40 370Q300 279 687 362V415H-40Z" fill="url(#sky-dots)" opacity=".84"/>
+            <path d="M-30 385Q165 313 320 353T705 335V415H-30Z" fill="#0b2451"/>
+            <path d="M-40 391Q98 337 280 374T676 357V415H-40Z" fill="#051732"/>
           </svg>
-          <div class="quiz" hidden>
-            <span id="q" role="status">Which way will y = x² move?</span>
-            <div class="answers"><button data-dir="-1">Left</button><button data-dir="1">Right</button></div>
-            <button class="repeat" hidden>Again</button>
-          </div>
-          <noscript>The new vertex is (−2, 0).</noscript>
-        </div>
+          <img src="/assets/stellar.png" width="512" height="512" alt="" loading="lazy">
+          <span class="caption">Teacher workspace</span>
+        </a>
         <div class="project-label">Co-founder &amp; CTO · Learning tools</div>
         <h3><a href="https://chuangzhixinghui.com/" target="_blank" rel="noopener noreferrer">Chuangzhi Xinghui<svg class="icon" aria-hidden="true"><use href="#north"/></svg></a></h3>
-        <p>I co-founded a math education company with friends from the piano association. I built interactive graphs and geometry tools. For this page I made a version that waits for your prediction before the curve moves.</p>
+        <p>I started Chuangzhi Xinghui with friends from Fudan’s piano association. I led development of our first teaching workspace, bringing document capture, lesson materials and student reports together on Mac and Windows.</p>
       </article>
     </div>
   </section>
@@ -189,7 +204,7 @@
     <div class="life">
       <div class="bio">
         <h3>A moment to hear it for yourself</h3>
-        <p>I grew up in Guizhou, in southwest China. In fifth grade, my teacher let me teach a math class. I remember a three-by-three magic square and how quickly I mistook a classmate’s silence for confusion.</p>
+        <p>I grew up in Guizhou, in southwest China. In fifth grade, my teacher let me give a lesson to my classmates. When a classmate went quiet, I assumed she was lost. I wish I’d given her more time.</p>
         <p>Years later, I introduced pieces at community concerts in Shanghai. I could play a few notes for the audience, then let them catch the melody when it came back. I liked leaving that second part to them.</p>
         <p>As president of Fudan’s piano association, I helped organize classes for first-time players. I later took a group from those classes to perform at Steinway Hall Shanghai.</p>
         <a href="/Yufan-Tang.pdf" class="primary cv" target="_blank" rel="noopener">View CV <span>PDF</span><svg class="icon" aria-hidden="true"><use href="#north"/></svg></a>

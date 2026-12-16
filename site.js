@@ -228,34 +228,7 @@ function piano(){
   $('.instrument').hidden=play.hidden=false;
 }
 
-function graph(){
-  let step=0;
-  const questions=[2,-1,1,-2];
-  const answer=$('.answers'),repeat=$('.repeat'),message=$('#q');
-  const prompt=message.textContent,title=$('#chart-title'),initial=title.textContent;
-  $('.quiz').hidden=false;
-  answer.querySelectorAll('button').forEach(b=>b.addEventListener('click',e=>{
-    const x=-questions[step];
-    const right=Number(b.dataset.dir)===Math.sign(x);
-    const word=x<0?choose('left','左'):choose('right','右');
-    const result=choose('Vertex ('+x+', 0), '+Math.abs(x)+' '+word+'.','向'+word+'移 '+Math.abs(x)+'，顶点 ('+x+', 0)。');
-    message.textContent=(right?choose('Yes! ','对了！'):choose('Look again. ','再看一眼。'))+result;
-    title.textContent=initial+'. '+result;
-    $('.math').style.setProperty('--offset',(x*47)+'px');
-    $('.shift-path').setAttribute('d','M250 181h'+(x*47));
-    $('.math').classList.add('done');answer.hidden=true;repeat.hidden=false;
-    if(e.detail===0)repeat.focus({preventScroll:true});
-  }));
-  repeat.addEventListener('click',e=>{
-    step=(step+1)%questions.length;
-    $('#shift').textContent=(questions[step]<0?'− ':'+ ')+Math.abs(questions[step]);
-    $('.math').classList.remove('done');
-    title.textContent=initial;message.textContent=prompt;
-    answer.hidden=false;repeat.hidden=true;
-    if(e.detail===0)answer.querySelector('button').focus({preventScroll:true});
-  });
-}
-piano();graph();
+piano();
 
 // PubChem CID 2519, 3D conformer. Atom ids in PubChem bonds start at one.
 const caffeine={"atoms":[[8,0.47,2.5688,0.0006],[8,-3.1271,-0.4436,-0.0003],[7,-0.9686,-1.3125,0],[7,2.2182,0.1412,-0.0003],[7,-1.3477,1.0797,-0.0001],[7,1.4119,-1.9372,0.0002],[6,0.8579,0.2592,-0.0008],[6,0.3897,-1.0264,-0.0004],[6,0.0307,1.422,-0.0006],[6,-1.9061,-0.2495,-0.0004],[6,2.5032,-1.1998,0.0003],[6,-1.4276,-2.696,0.0008],[6,3.1926,1.2061,0.0003],[6,-2.2969,2.1881,0.0007],[1,3.5163,-1.5787,0.0008],[1,-1.0451,-3.1973,-0.8937],[1,-2.5186,-2.7596,0.0011],[1,-1.0447,-3.1963,0.8957],[1,4.1992,0.7801,0.0002],[1,3.0468,1.8092,-0.8992],[1,3.0466,1.8083,0.9004],[1,-1.8087,3.1651,-0.0003],[1,-2.9322,2.1027,0.8881],[1,-2.9346,2.1021,-0.8849]],"bonds":[[1,9,2],[2,10,2],[3,8,1],[3,10,1],[3,12,1],[4,7,1],[4,11,1],[4,13,1],[5,9,1],[5,10,1],[5,14,1],[6,8,1],[6,11,2],[7,8,2],[7,9,1],[11,15,1],[12,16,1],[12,17,1],[12,18,1],[13,19,1],[13,20,1],[13,21,1],[14,22,1],[14,23,1],[14,24,1]]};
