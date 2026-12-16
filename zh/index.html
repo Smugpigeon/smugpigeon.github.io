@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f7f5ee">
   <title>汤雨凡 · Yufan Tang</title>
-  <meta name="description" content="汤雨凡，复旦大学计算机科学与技术专业本科生。这里有我在寻极科技、创智星辉做的学习工具，以及我参与的分子机器学习研究。">
+  <meta name="description" content="汤雨凡，复旦大学计算机专业本科生，寻极科技 CTO、创智星辉联合创始人，参与开发分子识别模型 PBCNet2.0。">
   <link rel="canonical" href="https://smugpigeon.github.io/zh/">
   <link rel="alternate" hreflang="en" href="https://smugpigeon.github.io/">
   <link rel="alternate" hreflang="zh-CN" href="https://smugpigeon.github.io/zh/">
   <link rel="alternate" hreflang="x-default" href="https://smugpigeon.github.io/">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Yufan Tang · 汤雨凡">
-  <meta property="og:description" content="从琴凳到分子机器学习。我的项目、研究和一架能弹的小钢琴。">
+  <meta property="og:description" content="汤雨凡，复旦大学计算机专业本科生，寻极科技 CTO、创智星辉联合创始人，参与开发分子识别模型 PBCNet2.0。">
   <meta property="og:url" content="https://smugpigeon.github.io/zh/">
   <meta property="og:image" content="https://smugpigeon.github.io/assets/cover.jpg">
   <meta property="og:image:width" content="1200">
@@ -59,7 +59,7 @@
     <div class="intro">
       <div class="place"><i></i>中国，上海</div>
       <h1 id="name"><span>Yufan</span> <span>Tang<span class="dot">.</span></span> <span class="han" lang="zh-CN">汤雨凡</span></h1>
-      <p>我为练琴的人和数学老师做软件。我在<b>复旦大学</b>读计算机科学与技术，也研究机器学习模型如何识别分子。</p>
+      <p>我在<b>复旦大学</b>读计算机，和校钢琴协会的朋友创办了创智星辉。我在寻极科技负责技术研发，也是分子识别模型 PBCNet2.0 的开发者之一。</p>
       <div class="actions">
         <a class="primary" href="#work">看我的作品 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
         <button class="play" type="button" hidden aria-pressed="false"><span class="audio-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="play-text">听一段旋律</span></button>
@@ -118,9 +118,9 @@
           <img src="/assets/datamuse.webp" width="1774" height="887" loading="lazy" alt="双机位观察钢琴键盘的 DataMuse 概念效果图">
           <span class="caption">硬件概念图</span>
         </a>
-        <div class="project-label">寻极科技 · 首席技术官</div>
+        <div class="project-label">寻极科技 · CTO</div>
         <h3><a href="https://xunjiscience.com/datamuse/" target="_blank" rel="noopener noreferrer">DataMuse<svg class="icon" aria-hidden="true"><use href="#north"/></svg></a></h3>
-        <p>同一串音符，两个人可能用完全不同的指法。在寻极，我和团队把多个机位的画面和 MIDI 音符放在同一条时间轴上，方便老师回看手指换位的瞬间。</p>
+        <p>MIDI 记录了按键和时间，却没有记录指法。我带团队做了一个双手追踪原型，用两到三个机位互相补足视野，减少手背对指尖的遮挡。目前我们正在验证视频与 MIDI 的同步精度。</p>
       </article>
       <article>
         <a class="visual stellar" href="https://chuangzhixinghui.com/" target="_blank" rel="noopener noreferrer" aria-label="访问创智星辉教师工作台">
@@ -156,18 +156,19 @@
           <img src="/assets/stellar.png" width="512" height="512" alt="" loading="lazy">
           <span class="caption">教师工作台</span>
         </a>
-        <div class="project-label">联合创始人兼首席技术官 · 学习工具</div>
+        <div class="project-label">联合创始人兼 CTO</div>
         <h3><a href="https://chuangzhixinghui.com/" target="_blank" rel="noopener noreferrer">创智星辉<svg class="icon" aria-hidden="true"><use href="#north"/></svg></a></h3>
-        <p>我和复旦钢琴协会的朋友一起创办了创智星辉。我牵头开发了第一版教学工作台，让老师在 Mac 和 Windows 上都能采集资料、准备课件和查看学情报告。</p>
+        <p>我牵头开发了第一版教师工作台。现在，老师可以把一班用过的教案直接复制给二班。学生的回答和老师随堂写下的批注，都留在各自的班里。</p>
       </article>
     </div>
   </section>
   <section id="research" class="ink">
     <div class="shell chapter">
-      <div class="chapter-title"><h2>研究</h2><span>02 / 03</span></div>
+      <div class="chapter-title"><h2>分子机器学习</h2><span>02 / 03</span></div>
       <div class="science">
         <div>
-          <p class="lead">模型从一个分子里看到了什么？</p>
+          <p class="lead">24 个原子，25 条化学键</p>
+          <p class="model-note">以咖啡因为例，化学键告诉我们哪些原子相连。三维坐标还能告诉我们，两个没有直接相连的原子在空间里有多近。</p>
           <figure class="molecule" hidden>
             <canvas width="760" height="630" aria-label="咖啡因的三维球棍模型"></canvas>
             <figcaption><a href="https://pubchem.ncbi.nlm.nih.gov/compound/2519" target="_blank" rel="noopener noreferrer">咖啡因 · C₈H₁₀N₄O₂ <svg class="icon" aria-hidden="true"><use href="#north"/></svg></a><button type="button" class="rotate" hidden>暂停</button></figcaption>
@@ -176,23 +177,24 @@
         <div class="papers">
           <article>
             <div class="kind">Nature Chemical Biology · 2026</div>
-            <h3><a href="https://doi.org/10.1038/s41589-026-02241-x" target="_blank" rel="noopener noreferrer">Atomic-level protein–ligand recognition with PBCNet2.0 for probe discovery<svg class="icon" aria-hidden="true"><use href="#north"/></svg></a></h3>
-            <p>我在模型输入中移除蛋白质与配体之间的连接，改变局部几何结构，观察哪些细节会影响预测。</p>
+            <h3><a href="https://doi.org/10.1038/s41589-026-02241-x" target="_blank" rel="noopener noreferrer" title="Atomic-level protein–ligand recognition with PBCNet2.0 for probe discovery">PBCNet2.0 · 预测结合强弱<svg class="icon" aria-hidden="true"><use href="#north"/></svg></a></h3>
+            <p>在中科院上海药物所实习时，我参与了 PBCNet2.0 的算法开发和代码实现。我把图中表示蛋白质与配体接触的边删掉，再看模型能否判断哪种分子与蛋白质结合得更紧。</p>
           </article>
           <article>
             <div class="kind">Bioinformatics · 2026</div>
-            <h3><a href="https://doi.org/10.1093/bioinformatics/btag323" target="_blank" rel="noopener noreferrer">MolPIF: a parameter interpolation flow model for molecule generation<svg class="icon" aria-hidden="true"><use href="#north"/></svg></a></h3>
-            <p>在这项三维分子生成研究中，我参与了数据整理、结果验证和可视化。</p>
+            <h3><a href="https://doi.org/10.1093/bioinformatics/btag323" target="_blank" rel="noopener noreferrer" title="MolPIF: a parameter interpolation flow model for molecule generation">MolPIF · 生成三维分子<svg class="icon" aria-hidden="true"><use href="#north"/></svg></a></h3>
+            <p>模型要同时决定用哪种原子、放在哪里。我们在 CrossDock 测试集上评估了 1 万个生成分子。我参与了数据整理、结果验证和图表制作。</p>
           </article>
           <article>
             <div class="kind">ChemRxiv · 预印本 · 2026</div>
-            <h3><a href="https://doi.org/10.26434/chemrxiv.10002034/v1" target="_blank" rel="noopener noreferrer">Structure-free generation of transition state conformations with Bayesian flow networks<svg class="icon" aria-hidden="true"><use href="#north"/></svg></a></h3>
-            <p>我参与了 TSBFN 算法的开发，利用反应图生成化学反应过渡态的三维构型。</p>
+            <h3><a href="https://doi.org/10.26434/chemrxiv.10002034/v1" target="_blank" rel="noopener noreferrer" title="Structure-free generation of transition state conformations with Bayesian flow networks">TSBFN · 预测反应过渡态<svg class="icon" aria-hidden="true"><use href="#north"/></svg></a></h3>
+            <p>我参与开发的 TSBFN 能直接从反应图预测化学键断裂或形成时的三维构型，省去了研究者预先猜测原子空间位置的步骤。</p>
           </article>
           <article>
             <div class="kind">开放研究软件 · 2026</div>
-            <h3><a href="https://github.com/Smugpigeon/molecular-conformal-benchmark" target="_blank" rel="noopener noreferrer">Molecular conformal benchmark<svg class="icon" aria-hidden="true"><use href="#north"/></svg></a></h3>
-            <p>我比较了多种分子模型的预测区间，检验实测值究竟有多大比例落在模型报告的范围内。</p>
+            <h3><a href="https://github.com/Smugpigeon/molecular-conformal-benchmark" target="_blank" rel="noopener noreferrer" title="Molecular conformal benchmark">标称 90% 的预测区间，实际覆盖了多少？<svg class="icon" aria-hidden="true"><use href="#north"/></svg></a></h3>
+            <p>在一次 ESOL 水溶性测试中，我发现 MolFormer-XL 用 MC Dropout 给出的区间只覆盖了 <strong>28.2%</strong> 的实测值。保持点预测不变，改用分割共形校准后，覆盖率升至 <strong>92.1%</strong>，区间平均宽度也增至原来的 <strong>4.8 倍</strong>。</p>
+            <a class="archive" href="https://github.com/Smugpigeon/molecular-conformal-benchmark/blob/5aed922b85f36eeba880d35e314191c0586caefd/results/final/mc_dropout_deep.csv#L1-L5" target="_blank" rel="noopener noreferrer">原始结果表 <svg class="icon" aria-hidden="true"><use href="#north"/></svg></a>
             <a class="archive" href="https://doi.org/10.5281/zenodo.20800762" target="_blank" rel="noopener noreferrer">软件归档 <svg class="icon" aria-hidden="true"><use href="#north"/></svg></a>
           </article>
         </div>
@@ -200,18 +202,17 @@
     </div>
   </section>
   <section id="about" class="shell chapter">
-    <div class="chapter-title"><h2>关于我</h2><span>03 / 03</span></div>
+    <div class="chapter-title"><h2>音乐与经历</h2><span>03 / 03</span></div>
     <div class="life">
       <div class="bio">
-        <h3>给听众留一点时间</h3>
-        <p>我在贵州长大。小学五年级时，老师让我站上讲台给同学讲课。有位同学沉默了一会儿，我就以为她没听懂。现在想想，那时我应该再等等。</p>
-        <p>多年以后，我在上海的社区音乐会上做导赏。我可以先请听众留意一小段旋律。等它再次出现时，我喜欢把认出它的那一刻留给听众。</p>
-        <p>担任复旦大学钢琴协会会长期间，我和伙伴们组织了零基础钢琴课。后来，我带着班里的一组同学，登上了上海施坦威音乐厅的舞台。</p>
+        <h3>从零基础班到<wbr>上海施坦威音乐厅</h3>
+        <p>我在贵州长大，到上海读大学后加入了复旦钢琴协会。担任会长期间，我和伙伴们给从没弹过琴的同学开课。后来，我带着其中一组学员在上海施坦威音乐厅办了一场汇报演出。</p>
+        <p>我在上海杨浦组织过 20 多场社区演出和教学活动。给孩子和老人介绍一首曲子时，我喜欢先挑一小段旋律给大家听。至于它什么时候再出现，我会留给听众自己去发现。</p>
         <a href="/Yufan-Tang.pdf" class="primary cv" target="_blank" rel="noopener">查看英文简历 <span>PDF</span><svg class="icon" aria-hidden="true"><use href="#north"/></svg></a>
       </div>
       <dl class="years">
         <div><dt>现在</dt><dd><a href="https://xunjiscience.com/team/#member-02" target="_blank" rel="noopener noreferrer">寻极科技 <svg class="icon" aria-hidden="true"><use href="#north"/></svg></a><small>首席技术官 · 钢琴演奏采集</small></dd></div>
-        <div><dt>2025–</dt><dd>创智星辉<small>联合创始人兼首席技术官 · 数学教育</small></dd></div>
+        <div><dt>2025–</dt><dd>创智星辉<small>联合创始人兼 CTO · 教师工作台</small></dd></div>
         <div><dt>2025</dt><dd>UC Berkeley Extension<small>人工智能 · 非学位课程</small></dd></div>
         <div><dt>2024–25</dt><dd>复旦大学钢琴协会<small>会长 · 零基础钢琴课</small></dd></div>
         <div><dt>2023–</dt><dd>复旦大学<small>计算机科学与技术 · 本科在读</small></dd></div>
@@ -222,7 +223,7 @@
         <button class="listen" type="button" aria-label="播放开头的旋律" aria-pressed="false">
           <svg viewBox="0 0 32 32" aria-hidden="true"><path class="go" d="M9 4V28L28 16Z"/><path class="halt" d="M6 6h20v20H6Z"/></svg>
         </button>
-        <div><h3>再听一次</h3><p>留意开头的四个音，听听它们何时再次出现。</p></div>
+        <div><h3>同一句旋律，两种伴奏</h3><p>主旋律两次都弹 do、mi、sol、la。听最后的 la，第一次下方响起的是 do，第二次换成了 mi。</p></div>
       </div>
       <svg id="score" viewBox="0 0 580 116" aria-hidden="true">
         <g fill="none" stroke="currentColor" stroke-opacity=".36"><path d="M0 26H580M0 40H580M0 54H580M0 68H580M0 82H580M1 26V82M145 26V82M290 26V82M435 26V82M579 26V82M574 26V82"/></g>

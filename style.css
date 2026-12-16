@@ -275,3 +275,14 @@ html:lang(zh) .project-label,html:lang(zh) .caption,html:lang(zh) .place{font-si
 .molecule figcaption{margin-top:10px}
 .footlinks a:not(.up):hover,.years dd a:hover{color:#b43417}
 @media (max-width:510px){.chapter-title span{letter-spacing:0}.play{white-space:nowrap}}
+.science .model-note{margin-top:17px;max-width:39ch;color:#c2c2bb;font-size:clamp(16px,1.18vw,19px);letter-spacing:-.01em}
+.papers strong{color:var(--bg);font-weight:680}
+.archive+.archive{margin-left:1.6em}
+.ear p{max-width:39ch}
+html:lang(zh) .lead{max-width:none}
+html:lang(zh) .papers h3{font-weight:600;letter-spacing:-.018em;line-height:1.3}
+html:lang(zh) .bio h3{text-wrap:balance}
+html:lang(zh) .ear p{max-width:24em}
+@media(max-width:720px){.science .model-note{margin-top:12px}.ear p{max-width:none}.chapter-title h2{max-width:79%}.chapter-title span{white-space:nowrap}}
+html:lang(zh) .bio h3{word-break:keep-all;overflow-wrap:normal}
+@media(max-width:359px){html:lang(zh) .bio h3{font-size:9vw}}
