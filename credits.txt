@@ -1,8 +1,8 @@
 Yufan Tang · 汤雨凡
 https://smugpigeon.github.io/
 
-Portrait and DataMuse 1.0 concept rendering
-Xunji Science. The portrait is displayed with a vector mask and print texture.
+Portrait and Xunji Science hardware rendering
+Xunji Science. The original black-shirt portrait is shared with the Xunji Science team directory.
 https://xunjiscience.com/team/#member-02
 https://xunjiscience.com/datamuse/
 
@@ -23,3 +23,7 @@ Typography
 Bricolage Grotesque, DM Sans, Ma Shan Zheng and Caveat via Google Fonts.
 Subset for the web. SIL Open Font License 1.1. Full texts in /licenses/.
 https://github.com/google/fonts/tree/main/ofl
+
+Molecular studies
+Structural illustration adapted from RCSB PDB entry 3RFM, A. S. Doré et al., https://doi.org/10.2210/pdb3RFM/pdb (CC0). The A2A receptor backbone is smoothed, colored and shown with an enlarged caffeine ligand. The reaction-coordinate saddle is schematic. These are illustrative structures and shapes, not experimental outputs of the publications.
+Caffeine coordinates and connectivity: PubChem CID 2519, https://pubchem.ncbi.nlm.nih.gov/compound/2519

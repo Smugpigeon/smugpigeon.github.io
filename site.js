@@ -3,40 +3,29 @@ const $ = s => document.querySelector(s);
 const zh = document.documentElement.lang.startsWith('zh');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const choose = (en, cn) => zh ? cn : en;
-// One recording, both in the biography and in the opening dialog.
-const cinema = $('.screening'), dock = $('#recital');
-const recording = dock?.querySelector('.recording');
-const video = recording?.querySelector('video');
-if(video && cinema && typeof cinema.showModal==='function'){
-  const retry = recording.querySelector('.retry-film');
-  let request=0;
-  function start(){
-    const id=++request;
-    retry.hidden=true;
-    if(video.error)video.load();
-    video.play().catch(()=>{ if(request===id && video.paused)retry.hidden=false; });
-  }
-  $('.watch').addEventListener('click',e=>{
-    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-    e.preventDefault();
-    cinema.querySelector('.screen-slot').append(recording);
-    cinema.showModal();
-    start();
+// Play the original performance inline. The audio never competes with the keyboard.
+const video = document.querySelector('#recital video');
+if (video) {
+  const retry = document.querySelector('#recital .retry-film');
+  let attempt = 0;
+  video.addEventListener('error', () => {retry.hidden = false;});
+  video.addEventListener('playing', () => {retry.hidden = true;});
+  retry.addEventListener('click', async () => {
+    const id = ++attempt;
+    retry.hidden = true;
+    video.load();
+    try {await video.play();}
+    catch {if (attempt === id && video.paused) retry.hidden = false;}
   });
-  cinema.querySelector('.dismiss').addEventListener('click',()=>cinema.close());
-  cinema.addEventListener('click',e=>{if(e.target===cinema)cinema.close();});
-  cinema.addEventListener('close',()=>{
-    if(cinema.open)return;
-    request++;
-    video.pause();
-    dock.append(recording);
-    retry.hidden=!video.error;
-  });
-  video.addEventListener('error',()=>{retry.hidden=false;});
-  video.addEventListener('playing',()=>{retry.hidden=true;});
-  retry.addEventListener('click',start);
-  window.addEventListener('pagehide',()=>{if(cinema.open)cinema.close();video.pause();});
+  window.addEventListener('pagehide', () => {attempt++; video.pause();});
 }
+const gold = document.querySelector('.project-gold');
+gold?.addEventListener('pointermove', event => {
+  if (reduced.matches || event.pointerType === 'touch') return;
+  const box = gold.getBoundingClientRect();
+  gold.style.setProperty('--light', ((event.clientX-box.left)/box.width*100).toFixed(1)+'%');
+});
+gold?.addEventListener('pointerleave', () => gold.style.removeProperty('--light'));
 $('.lang').addEventListener('click', function () {
   this.hash = ['#about','#work','#research','#recital'].includes(location.hash) ? location.hash : '';
 });
