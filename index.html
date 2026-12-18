@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f7f5ee">
   <title>Yufan Tang · 汤雨凡</title>
-  <meta name="description" content="Yufan Tang, CTO of Xunji Science, co-founder of Chuangzhi Xinghui and computer science student at Fudan University. Work on piano motion capture and molecular modeling.">
+  <meta name="description" content="I set product and technology strategy at Xunji and lead our AI, hardware and software teams. We’re starting at the piano, where a single performance can help a pianist refine their technique and a robot learn how to move.">
   <link rel="canonical" href="https://smugpigeon.github.io/">
   <link rel="alternate" hreflang="en" href="https://smugpigeon.github.io/">
   <link rel="alternate" hreflang="zh-CN" href="https://smugpigeon.github.io/zh/">
   <link rel="alternate" hreflang="x-default" href="https://smugpigeon.github.io/">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Yufan Tang · 汤雨凡">
-  <meta property="og:description" content="Yufan Tang, CTO of Xunji Science, co-founder of Chuangzhi Xinghui and computer science student at Fudan University. Work on piano motion capture and molecular modeling.">
+  <meta property="og:description" content="I set product and technology strategy at Xunji and lead our AI, hardware and software teams. We’re starting at the piano, where a single performance can help a pianist refine their technique and a robot learn how to move.">
   <meta property="og:url" content="https://smugpigeon.github.io/">
   <meta property="og:image" content="https://smugpigeon.github.io/assets/cover.jpg">
   <meta property="og:image:width" content="1200">
@@ -22,11 +22,10 @@
   <link rel="icon" href="/assets/yt.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/bricolagegrotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css">
-  <script src="/site.js" defer></script>
-  <script src="/molecule.js" defer></script>
+  <link rel="stylesheet" href="/style.css?v=20261218c">
+  <script src="/site.js?v=20261218c" defer></script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","name":"Yufan Tang","alternateName":"汤雨凡","url":"https://smugpigeon.github.io/","sameAs":["https://github.com/Smugpigeon","https://orcid.org/0009-0001-8158-8728"],"affiliation":{"@type":"CollegeOrUniversity","name":"Fudan University"}}
+  {"@context":"https://schema.org","@type":"Person","name":"Yufan Tang","alternateName":"汤雨凡","url":"https://smugpigeon.github.io/","sameAs":["https://github.com/Smugpigeon"],"affiliation":{"@type":"CollegeOrUniversity","name":"Fudan University"}}
   </script>
 </head>
 <body id="top">
@@ -57,13 +56,12 @@
 <main id="main">
   <section class="hero shell" aria-labelledby="name">
     <div class="intro">
-      <div class="place"><i></i>Shanghai, China</div>
+      <div class="office"><i aria-hidden="true"></i><strong>Chief Technology Officer</strong></div>
       <h1 id="name"><span>Yufan</span> <span>Tang<span class="dot">.</span></span> <span class="han" lang="zh-CN">汤雨凡</span></h1>
-      <p>As CTO of Xunji Science, I lead development of <b>DataMuse</b>. We combine video from multiple cameras with MIDI recordings to study which finger a pianist uses for each note.</p>
-      <div class="actions">
-        <a class="primary" href="#work">Explore my work <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
-        <button class="play" type="button" hidden aria-pressed="false"><span class="audio-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="play-text">Play a tune</span></button>
-      </div>
+      <p>I set product and technology strategy at Xunji and lead our AI, hardware and software teams. We’re starting at the piano, where a single performance can help a pianist refine their technique and a robot learn how to move.</p>
+      <div class="actions"><a class="primary" href="#work">View projects <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a><a class="watch" href="https://xunjiscience.com/assets/performances/yufan-tang-recital.c9b54aefbacd.mp4" aria-haspopup="dialog">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle fill="#ef5b14" r="14" cx="14" cy="14"/><path fill="#fff" d="M11 8.5v11l9-5.5z"/></svg>
+        Watch performance</a></div>
     </div>
     <div class="poster">
       <svg class="cover" viewBox="0 0 650 650" role="img" aria-label="Yufan Tang surrounded by a record and a musical orbit">
@@ -105,13 +103,12 @@
       </div>
       <div class="instrument" hidden>
         <div class="keys" role="group" aria-label="Playable piano. Use arrow keys and Space, or A S D F G H J K."></div>
-        <div class="invitation" aria-hidden="true">Play me<svg viewBox="0 0 96 60"><path d="M3 39c28 20 75 5 82-33M65 19 86 4 90 31"/></svg></div>
       </div>
     </div>
     <div class="sr" role="status" id="sound-status"></div>
   </section>
   <section id="work" class="shell work chapter">
-    <div class="chapter-title"><h2>Selected work</h2><span>01 / 03</span></div>
+    <div class="chapter-title"><h2>Products and teams</h2><span>01 / 03</span></div>
     <div class="projects">
       <article>
         <a href="https://xunjiscience.com/datamuse/" target="_blank" rel="noopener noreferrer" class="visual muse" aria-label="Visit DataMuse at Xunji Science">
@@ -120,7 +117,7 @@
         </a>
         <div class="project-label">Xunji Science · CTO</div>
         <h3><a href="https://xunjiscience.com/datamuse/" target="_blank" rel="noopener noreferrer">DataMuse<svg class="icon" aria-hidden="true"><use href="#north"/></svg></a></h3>
-        <p>MIDI tells you which key went down and when, but not which finger played it. My team built a prototype that tracks both hands with two or three cameras. A fingertip hidden in one view can be visible in another. We’re testing how precisely the video lines up with MIDI.</p>
+        <p>I lead the team behind DataMuse. MIDI tells us which note sounded. Video from multiple angles helps us identify the finger that played it. Our prototype tests how precisely we can match one to the other.</p>
       </article>
       <article>
         <a class="visual stellar" href="https://chuangzhixinghui.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Chuangzhi Xinghui">
@@ -156,85 +153,51 @@
           <img src="/assets/stellar.png" width="512" height="512" alt="" loading="lazy">
           <span class="caption">Teacher workspace</span>
         </a>
-        <div class="project-label">Co-founder &amp; CTO</div>
+        <div class="project-label">Chief Technology Officer</div>
         <h3><a href="https://chuangzhixinghui.com/" target="_blank" rel="noopener noreferrer">Chuangzhi Xinghui<svg class="icon" aria-hidden="true"><use href="#north"/></svg></a></h3>
-        <p>I co-founded Chuangzhi Xinghui with friends from Fudan’s piano association and led development of our first teaching workspace. Teachers can reuse a lesson plan across classes while keeping each class’s answers and annotations separate.</p>
+        <p>I led development of the first teaching platform at Chuangzhi Xinghui. Teachers can share a lesson plan across classes while keeping each student’s work and feedback separate. By October 2026, the platform had 5,000 registered users.</p>
       </article>
     </div>
   </section>
-  <section id="research" class="ink">
-    <div class="shell chapter">
-      <div class="chapter-title"><h2>Research</h2><span>02 / 03</span></div>
-      <div class="science">
-        <div>
-          <p class="lead">24 atoms, 25 bonds</p>
-          <p class="model-note">In this model of caffeine, the bonds tell us which atoms connect. The 3D coordinates tell us how close two atoms can be even when they share no bond.</p>
-          <figure class="molecule" hidden>
-            <canvas width="760" height="630" aria-label="Three-dimensional ball-and-stick model of caffeine"></canvas>
-            <figcaption><a href="https://pubchem.ncbi.nlm.nih.gov/compound/2519" target="_blank" rel="noopener noreferrer">Caffeine · C₈H₁₀N₄O₂ <svg class="icon" aria-hidden="true"><use href="#north"/></svg></a><button type="button" class="rotate" hidden>Pause</button></figcaption>
-          </figure>
-        </div>
-        <div class="papers">
-          <article>
-            <div class="kind">Nature Chemical Biology · 2026</div>
-            <h3><a href="https://doi.org/10.1038/s41589-026-02241-x" target="_blank" rel="noopener noreferrer" title="Atomic-level protein–ligand recognition with PBCNet2.0 for probe discovery">PBCNet2.0 · Comparing binding strength<svg class="icon" aria-hidden="true"><use href="#north"/></svg></a></h3>
-            <p>At the Shanghai Institute of Materia Medica, I helped develop and code PBCNet2.0. I tested how much its predictions relied on protein–ligand contacts by removing those connections from the input graph.</p>
-          </article>
-          <article>
-            <div class="kind">Bioinformatics · 2026</div>
-            <h3><a href="https://doi.org/10.1093/bioinformatics/btag323" target="_blank" rel="noopener noreferrer" title="MolPIF: a parameter interpolation flow model for molecule generation">MolPIF · Generating molecules in 3D<svg class="icon" aria-hidden="true"><use href="#north"/></svg></a></h3>
-            <p>MolPIF learns both which atoms to place and where to put them. Our study evaluated 10,000 generated molecules on the CrossDock test set. I helped prepare the data, validate results and draw the figures.</p>
-          </article>
-          <article>
-            <div class="kind">ChemRxiv · Preprint · 2026</div>
-            <h3><a href="https://doi.org/10.26434/chemrxiv.10002034/v1" target="_blank" rel="noopener noreferrer" title="Structure-free generation of transition state conformations with Bayesian flow networks">TSBFN · Predicting transition states<svg class="icon" aria-hidden="true"><use href="#north"/></svg></a></h3>
-            <p>I helped develop an algorithm that predicts how atoms are arranged as chemical bonds break or form. It works directly from a reaction graph, so researchers can skip the initial guess at a 3D structure.</p>
-          </article>
-          <article>
-            <div class="kind">Open research software · 2026</div>
-            <h3><a href="https://github.com/Smugpigeon/molecular-conformal-benchmark" target="_blank" rel="noopener noreferrer" title="Molecular conformal benchmark">How often did a 90% interval hold up?<svg class="icon" aria-hidden="true"><use href="#north"/></svg></a></h3>
-            <p>In one ESOL solubility test, MolFormer-XL’s 90% MC dropout intervals covered <strong>28.2%</strong> of the measured values. I kept the point predictions fixed and applied split conformal calibration. Coverage reached <strong>92.1%</strong>, but the intervals were <strong>4.8 times as wide</strong> on average.</p>
-            <a class="archive" href="https://github.com/Smugpigeon/molecular-conformal-benchmark/blob/5aed922b85f36eeba880d35e314191c0586caefd/results/final/mc_dropout_deep.csv#L1-L5" target="_blank" rel="noopener noreferrer">Result table <svg class="icon" aria-hidden="true"><use href="#north"/></svg></a>
-            <a class="archive" href="https://doi.org/10.5281/zenodo.20800762" target="_blank" rel="noopener noreferrer">Software archive <svg class="icon" aria-hidden="true"><use href="#north"/></svg></a>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
+  <section id="research" class="ink"><div class="shell chapter">
+        <div class="chapter-title"><h2>Research</h2><span>02 / 03</span></div>
+        <div class="contributions">
+        <div class="papers"><article><div class="kind">Nature Chemical Biology 22, 1299–1310 (2026)</div>
+    <h3><a href="https://doi.org/10.1038/s41589-026-02241-x" title="Atomic-level protein–ligand recognition with PBCNet2.0 for probe discovery" target="_blank" rel="noopener noreferrer">PBCNet2.0 · Relative binding affinity<svg class="icon" aria-hidden="true"><use href="#north"/></svg></a></h3>
+    <p>At the Shanghai Institute of Materia Medica, Chinese Academy of Sciences, I co-developed and implemented PBCNet2.0. I removed protein–ligand contact edges from the input graphs to test how those contacts affected binding affinity predictions.</p></article><article><div class="kind">Bioinformatics 42(6), btag323 (2026)</div>
+    <h3><a href="https://doi.org/10.1093/bioinformatics/btag323" title="MolPIF: a parameter interpolation flow model for molecule generation" target="_blank" rel="noopener noreferrer">MolPIF · 3D molecule generation<svg class="icon" aria-hidden="true"><use href="#north"/></svg></a></h3>
+    <p>I curated data, validated results, prepared visualizations and helped revise the MolPIF manuscript. Our team evaluated 10,000 generated molecules on the CrossDock test set.</p></article><article><div class="kind">ChemRxiv · Preprint · 2026</div>
+    <h3><a href="https://doi.org/10.26434/chemrxiv.10002034/v1" title="Structure-free generation of transition state conformations with Bayesian flow networks" target="_blank" rel="noopener noreferrer">TSBFN · Transition state generation<svg class="icon" aria-hidden="true"><use href="#north"/></svg></a></h3>
+    <p>I contributed to the TSBFN algorithm, which generates three-dimensional transition state structures directly from 2D reaction graphs without initial 3D coordinates for the reactants or products.</p></article></div></div></div></section>
   <section id="about" class="shell chapter">
-    <div class="chapter-title"><h2>Beyond the lab</h2><span>03 / 03</span></div>
+    <div class="chapter-title"><h2>Education and music</h2><span>03 / 03</span></div>
     <div class="life">
       <div class="bio">
-        <h3>From a first piano lesson to Steinway Hall Shanghai</h3>
-        <p>I grew up in Guizhou and moved to Shanghai for university. As president of Fudan’s piano association, I helped organize classes for first-time players. I later led a group from those classes in a recital at Steinway Hall Shanghai.</p>
-        <p>I also organized more than 20 community concerts and teaching events in Shanghai’s Yangpu District. When introducing a piece to children and older listeners, I liked to give them a melody to listen for. I’d leave it to them to catch its return.</p>
-        <a href="/Yufan-Tang.pdf" class="primary cv" target="_blank" rel="noopener">View CV <span>PDF</span><svg class="icon" aria-hidden="true"><use href="#north"/></svg></a>
+        <h3>Fudan University Piano Association</h3><p>As president of the Fudan University Piano Association, I helped organize classes for beginners and led students in a recital at Steinway Hall Shanghai.</p><p>I also organized more than 20 community performances and music workshops in Shanghai’s Yangpu District.</p>
+        <a href="/Yufan-Tang.pdf?v=20261218c" class="primary cv" target="_blank" rel="noopener">View CV <span>PDF</span><svg class="icon" aria-hidden="true"><use href="#north"/></svg></a>
       </div>
-      <dl class="years">
-        <div><dt>Now</dt><dd><a href="https://xunjiscience.com/team/#member-02" target="_blank" rel="noopener noreferrer">Xunji Science <svg class="icon" aria-hidden="true"><use href="#north"/></svg></a><small>CTO · Piano performance capture</small></dd></div>
-        <div><dt>2025–</dt><dd>Chuangzhi Xinghui<small>Co-founder &amp; CTO · Teacher workspace</small></dd></div>
-        <div><dt>2025</dt><dd>UC Berkeley Extension<small>Artificial intelligence · Non-degree course</small></dd></div>
-        <div><dt>2024–25</dt><dd>Fudan University Piano Association<small>President · Beginner piano program</small></dd></div>
-        <div><dt>2023–</dt><dd>Fudan University<small>Computer Science and Technology · Undergraduate</small></dd></div>
-      </dl>
-    </div>
-    <div class="reprise" hidden>
-      <div class="ear">
-        <button class="listen" type="button" aria-label="Play the opening melody" aria-pressed="false">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path class="go" d="M9 4V28L28 16Z"/><path class="halt" d="M6 6h20v20H6Z"/></svg>
-        </button>
-        <div><h3>One melody, two harmonies</h3><p>Listen for C, E, G, A. The first time, a C sounds beneath the A. When the melody returns, that lower note changes to E.</p></div>
-      </div>
-      <svg id="score" viewBox="0 0 580 116" aria-hidden="true">
-        <g fill="none" stroke="currentColor" stroke-opacity=".36"><path d="M0 26H580M0 40H580M0 54H580M0 68H580M0 82H580M1 26V82M145 26V82M290 26V82M435 26V82M579 26V82M574 26V82"/></g>
-        <g class="notation"></g><path class="needle" d="M0 13V106" stroke="currentColor" stroke-width="2"/>
-      </svg>
+      <dl class="years"><div><dt>Current</dt><dd>Xunji Science<small>Chief Technology Officer</small></dd></div><div><dt>Current</dt><dd>Chuangzhi Xinghui<small>Chief Technology Officer</small></dd></div><div><dt>Mar 2026–</dt><dd>Shanghai Tanxu Zhiyuan Technology Co., Ltd.<small>Research Intern</small></dd></div><div><dt>Aug–Dec 2025</dt><dd>UC Berkeley Extension<small>GPA 4.0 out of 4</small></dd></div><div><dt>Jul 2025–</dt><dd>Shanghai Institute of Materia Medica, CAS<small>Research Intern</small></dd></div><div><dt>2024–25</dt><dd>Fudan University Piano Association<small>President</small></dd></div><div><dt>Sep 2023–</dt><dd>Fudan University<small>Computer Science and Technology · Undergraduate</small></dd></div></dl>
+      <div id="recital" class="recital-dock">
+  <figure class="recording">
+    <video preload="none" playsinline controls aria-label="Yufan Tang · Piano solo" src="https://xunjiscience.com/assets/performances/yufan-tang-recital.c9b54aefbacd.mp4" poster="https://xunjiscience.com/assets/recital/yufan-tang.f6202d3cad3d.webp"></video>
+    <button type="button" class="retry-film" hidden>Retry video</button>
+  </figure>
+</div>
+
     </div>
   </section>
 </main>
+<dialog class="screening classic" aria-labelledby="film-caption">
+  <div class="screening-bar">
+    <p id="film-caption"><strong>Yufan Tang</strong><span>Piano solo</span></p>
+    <button type="button" aria-label="Close" class="dismiss" autofocus>×</button>
+  </div>
+  <div class="screen-slot"></div>
+</dialog>
+
 <footer class="shell">
   <div class="signoff"><a href="#top" class="logo" aria-label="Back to top"><svg aria-hidden="true" viewBox="0 0 74 42"><use href="#mark"/></svg></a>© 2026 Yufan Tang</div>
-  <div class="footlinks"><a href="https://github.com/Smugpigeon" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon"><use href="#north"/></svg></a><a href="https://orcid.org/0009-0001-8158-8728" target="_blank" rel="noopener noreferrer">ORCID <svg class="icon"><use href="#north"/></svg></a><a href="/credits.txt">Credits</a><a href="#top" class="up" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a></div>
+  <div class="footlinks"><a href="https://github.com/Smugpigeon" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon"><use href="#north"/></svg></a><a href="/credits.txt">Credits</a><a href="#top" class="up" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a></div>
 </footer>
 </body>
 </html>

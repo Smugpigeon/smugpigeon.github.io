@@ -3,8 +3,42 @@ const $ = s => document.querySelector(s);
 const zh = document.documentElement.lang.startsWith('zh');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const choose = (en, cn) => zh ? cn : en;
+// One recording, both in the biography and in the opening dialog.
+const cinema = $('.screening'), dock = $('#recital');
+const recording = dock?.querySelector('.recording');
+const video = recording?.querySelector('video');
+if(video && cinema && typeof cinema.showModal==='function'){
+  const retry = recording.querySelector('.retry-film');
+  let request=0;
+  function start(){
+    const id=++request;
+    retry.hidden=true;
+    if(video.error)video.load();
+    video.play().catch(()=>{ if(request===id && video.paused)retry.hidden=false; });
+  }
+  $('.watch').addEventListener('click',e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    cinema.querySelector('.screen-slot').append(recording);
+    cinema.showModal();
+    start();
+  });
+  cinema.querySelector('.dismiss').addEventListener('click',()=>cinema.close());
+  cinema.addEventListener('click',e=>{if(e.target===cinema)cinema.close();});
+  cinema.addEventListener('close',()=>{
+    if(cinema.open)return;
+    request++;
+    video.pause();
+    dock.append(recording);
+    retry.hidden=!video.error;
+  });
+  video.addEventListener('error',()=>{retry.hidden=false;});
+  video.addEventListener('playing',()=>{retry.hidden=true;});
+  retry.addEventListener('click',start);
+  window.addEventListener('pagehide',()=>{if(cinema.open)cinema.close();video.pause();});
+}
 $('.lang').addEventListener('click', function () {
-  this.hash = ['#about','#work','#research'].includes(location.hash) ? location.hash : '';
+  this.hash = ['#about','#work','#research','#recital'].includes(location.hash) ? location.hash : '';
 });
 for(let r=124;r<258;r+=5.2){
   let circle = document.createElementNS('http://www.w3.org/2000/svg','circle');
@@ -14,40 +48,24 @@ for(let r=124;r<258;r+=5.2){
   $('#grooves').append(circle);
 }
 
-// The phrase revisits its first four notes after a short answer.
+// The portrait keyboard plays only notes entered by the visitor.
 function piano(){
   const AC = window.AudioContext || window.webkitAudioContext;
   if(!AC) return;
-  const root = $('.keys'), play = $('.play'), status = $('#sound-status');
+  const root = $('.keys'), status = $('#sound-status');
   const notes = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
   const filenames = ['C4','Ds4','Fs4','A4','C5','Ds5','Fs5','A5','C6'];
-  const tune = [[0,0,1.5],[2,4,1],[3,7,1],[4,9,2.7],[4,0,3,.48],[7,7,1],[8,5,1.7],[8,2,3,.5],[10,4,1.2],[12,2,2.8],[12,7,2,.45],[16,0,1.5],[18,4,1],[19,7,1],[20,9,2],[20,4,3,.45],[22,12,1],[24,11,1],[25,7,1],[26,4,1.6],[28,0,4,.75],[28,7,4,.6],[28,12,5]];
   const letters='awsedftgyhujkolp';
   let ac,bus,playing=false,generation=0,whiteCount=0;
   const samples=new Map(), voices=new Set(), timers=new Set(), keys=[], fingers=new Map();
   // Only pitches and intervals in the current tab, never an audio recording.
-  const replay=$('.replay'), listen=$('.listen'), score=$('#score'), needle=$('.needle');
-  const scoreHeads = new Map();
-  let take=[], lastHit=0, session='idle', spinTimer, animation;
+  const replay=$('.replay');
+  let take=[], lastHit=0, spinTimer;
   const svgNode=(name,attrs,parent)=>{
     const node=document.createElementNS('http://www.w3.org/2000/svg',name);
     for(const [key,val] of Object.entries(attrs))node.setAttribute(key,val);
     parent.append(node);return node;
   };
-  const barX=t=>t*18.125+13;
-  for(const [tick,n] of tune){
-    const x=barX(tick), y=96-7*[0,2,4,5,7,9,11,12].indexOf(n);
-    const g=svgNode('g',{},$('.notation'));
-    if(n===0)svgNode('path',{d:'M'+(x-12)+' 96h24','stroke-width':1.5},g);
-    svgNode('ellipse',{cx:x,cy:y,rx:8,ry:5.4,transform:'rotate(-18 '+x+' '+y+')'},g);
-    if(!scoreHeads.has(tick)){
-      scoreHeads.set(tick,[]);
-      const pitches=tune.filter(e=>e[0]===tick).map(e=>[0,2,4,5,7,9,11,12].indexOf(e[1]));
-      const bottom=96-7*Math.min(...pitches),top=96-7*Math.max(...pitches);
-      svgNode('path',{d:'M'+(x+7)+' '+bottom+'V'+(top-31),'stroke-width':1.8},g);
-    }
-    scoreHeads.get(tick).push(g);
-  }
   function accent(n) {
     if(reduced.matches||!Element.prototype.animate)return;
     $('.poster').classList.add('struck');
@@ -103,11 +121,8 @@ function piano(){
     src.start(when);src.stop(when+seconds+1);
   }
   function stop(silence=true){
-    generation++;playing=false;session='idle';
-    play.setAttribute('aria-pressed','false');
-    listen.setAttribute('aria-pressed','false');
-    listen.setAttribute('aria-label',choose('Play the opening melody','播放开头的旋律'));
-    $('.play-text').textContent=choose('Play a tune','听一段旋律');
+    generation++;playing=false;
+    replay.setAttribute('aria-pressed','false');
     $('.replay span').textContent=choose('Play mine','回放琴音');
     $('.poster').classList.remove('playing','struck');
     clearTimeout(spinTimer);
@@ -115,18 +130,15 @@ function piano(){
     if(silence)voices.forEach(v=>v.stop());
     keys.forEach(k=>{clearTimeout(k.off);k.classList.remove('lit');});
     status.textContent='';
-    score.classList.remove('playing');
-    score.querySelectorAll('.lit').forEach(g=>g.classList.remove('lit'));
-    animation?.cancel();
     $('#trail').replaceChildren();$('#ripples').replaceChildren();
   }
   function later(fn,t){timers.add(setTimeout(fn,t));}
   function failed(){
     stop();
-    $('.play-text').textContent=choose('Retry audio','重试音频');
     status.textContent=choose('Piano unavailable. Tap again to retry.','钢琴音频加载失败，请重试。');
   }
   async function hit(n){
+    video?.pause();
     if(playing){stop();take=[];lastHit=0;}
     const now=generation, stamp=performance.now();
     const dt=Math.min(1200,stamp-lastHit)/1000;
@@ -139,7 +151,7 @@ function piano(){
       await begin();const buffer=await sample(n);
       if(now===generation&&performance.now()-stamp<2000){
         voice(n,buffer,ac.currentTime,.62,.88);
-        $('.play-text').textContent=choose('Play a tune','听一段旋律');status.textContent='';
+        status.textContent='';
       }
     }catch{if(now===generation)failed();}
   }
@@ -179,53 +191,40 @@ function piano(){
     const n=letters.indexOf(e.key.toLowerCase());
     if(n!==-1&&e.key.length===1){e.preventDefault();hit(n);}
   });
-  async function perform(kind){
-    if(session===kind){stop();return;}
-    const mine=kind==='mine';
-    if(mine&&!take.length)return;
-    stop();playing=true;session=kind;const now=generation;
-    const label=mine?$('.replay span'):$('.play-text');
-    if(!mine){
-      play.setAttribute('aria-pressed','true');
-      listen.setAttribute('aria-pressed','true');
-      listen.setAttribute('aria-label',choose('Stop tune','停止播放'));
-    }
+  async function perform(){
+    if(playing){stop();return;}
+    if(!take.length)return;
+    video?.pause();
+    stop();playing=true;
+    const now=generation, label=replay.querySelector('span');
+    replay.setAttribute('aria-pressed','true');
     label.textContent=choose('Loading…','加载中…');
-    const events=mine?take.map(([t,n,d])=>[t-take[0][0],n,d]):tune;
-    later(()=>{if(now===generation){samples.clear();failed();}},10000);
+    const events=take.map(([t,n,d])=>[t-take[0][0],n,d]);
+    later(()=>{if(now===generation)failed();},10000);
     try{
       await begin();
-      const sound=await Promise.all(events.map(x=>sample(x[1])));
+      const buffers=await Promise.all(events.map(([,n])=>sample(n)));
       if(now!==generation)return;
       timers.forEach(t=>clearTimeout(t));timers.clear();
-      label.textContent=mine?choose('Stop','停止'):choose('Stop tune','停止播放');
+      label.textContent=choose('Stop','停止');
       $('.poster').classList.add('playing');
-      const start=ac.currentTime+.05, beat=mine?1:.204;
-      if(!mine&&!reduced.matches&&needle.animate){
-        score.classList.add('playing');
-        animation=needle.animate([{transform:'translateX(13px)'},{transform:'translateX(579px)'}],{duration:beat*1000*566/18.125,delay:50,fill:'both'});
-      }
-      events.forEach(([offset,n,duration,gain=.91],i)=>{
-        voice(n,sound[i],start+offset*beat,duration*beat,gain);
-        later(()=>{
-          if(now!==generation)return;
-          indicate(n,duration*beat*900);
-          if(!mine)scoreHeads.get(offset).forEach(g=>g.classList.add('lit'));
-        },50+offset*beat*1000);
+      const start=ac.currentTime+.05;
+      events.forEach(([offset,n,duration],i)=>{
+        voice(n,buffers[i],start+offset,duration,.91);
+        later(()=>{if(now===generation)indicate(n,duration*900);},50+offset*1000);
       });
-      later(()=>stop(false),mine?events.at(-1)[0]*1000+1100:7200);
+      later(()=>stop(false),events.at(-1)[0]*1000+1100);
     }catch{if(now===generation)failed();}
   }
-  for(const btn of [play,listen])btn.addEventListener('click',()=>perform('tune'));
-  replay.addEventListener('click',()=>perform('mine'));
+  video?.addEventListener('play',()=>stop());
+  replay.addEventListener('click',perform);
   $('.clear').addEventListener('click',()=>{
     stop();take=[];lastHit=0;$('.replay-controls').hidden=true;
     keys.find(b=>b.tabIndex===0).focus({preventScroll:true});
   });
-  $('.reprise').hidden=false;
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
   window.addEventListener('pagehide',()=>stop());
-  $('.instrument').hidden=play.hidden=false;
+  $('.instrument').hidden=false;
 }
 
 piano();
@@ -240,5 +239,5 @@ if('IntersectionObserver' in window && !reduced.matches){
       reveal.unobserve(item.target);
     }
   },{threshold:.08});
-  document.querySelectorAll('.chapter-title,.projects article,.papers article,.life>*,.reprise').forEach(el=>reveal.observe(el));
+  document.querySelectorAll('.chapter-title,.projects article,.papers article,.life>*').forEach(el=>reveal.observe(el));
 }

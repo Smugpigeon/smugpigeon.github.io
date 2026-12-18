@@ -15,13 +15,9 @@ Salamander Grand Piano V2, Yamaha C5 samples by Alexander Holm.
 Creative Commons Attribution 3.0 Unported (CC BY 3.0).
 https://creativecommons.org/licenses/by/3.0/
 https://github.com/Tonejs/audio/tree/master/salamander
-Nine MP3 samples are used with pitch shifting, gain envelopes and a short
-original melody written for this site. The tune is played in the browser.
-
-Molecular illustration
-Caffeine, PubChem CID 2519. Coordinates from the PubChem 3D conformer.
-https://pubchem.ncbi.nlm.nih.gov/compound/2519
-The graphic uses a custom color palette and illustrates molecular geometry.
+Nine local MP3 samples are used with pitch shifting and envelopes for the
+interactive keyboard. The piano solo in the video is performed by Yufan Tang.
+The recording and its poster are hosted on xunjiscience.com.
 
 Typography
 Bricolage Grotesque, DM Sans, Ma Shan Zheng and Caveat via Google Fonts.
